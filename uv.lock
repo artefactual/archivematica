@@ -128,7 +128,7 @@ requires-dist = [
     { name = "lxml" },
     { name = "metsrw", git = "https://github.com/artefactual-labs/mets-reader-writer.git?rev=ed38aa868d6a03d21a9a5b47cc55053108c45c56" },
     { name = "mozilla-django-oidc" },
-    { name = "opf-fido", git = "https://github.com/artefactual-labs/fido.git?rev=3e16f31492d72ae650b25fabc9b9f55a7c4259f2" },
+    { name = "opf-fido", git = "https://github.com/artefactual-labs/fido.git?rev=85e24d8b4397e18224dbcb590919fea618a17f39" },
     { name = "orjson" },
     { name = "prometheus-client" },
     { name = "pyjwt" },
@@ -1595,8 +1595,8 @@ wheels = [
 
 [[package]]
 name = "opf-fido"
-version = "1.6.4rc1"
-source = { git = "https://github.com/artefactual-labs/fido.git?rev=3e16f31492d72ae650b25fabc9b9f55a7c4259f2#3e16f31492d72ae650b25fabc9b9f55a7c4259f2" }
+version = "1.6.4rc2"
+source = { git = "https://github.com/artefactual-labs/fido.git?rev=85e24d8b4397e18224dbcb590919fea618a17f39#85e24d8b4397e18224dbcb590919fea618a17f39" }
 dependencies = [
     { name = "importlib-resources" },
     { name = "olefile" },

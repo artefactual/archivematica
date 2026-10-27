@@ -42,7 +42,7 @@ dependencies = [
   "lxml",
   "metsrw @ git+https://github.com/artefactual-labs/mets-reader-writer.git@ed38aa868d6a03d21a9a5b47cc55053108c45c56",
   "orjson",
-  "opf-fido @ git+https://github.com/artefactual-labs/fido.git@3e16f31492d72ae650b25fabc9b9f55a7c4259f2",
+  "opf-fido @ git+https://github.com/artefactual-labs/fido.git@85e24d8b4397e18224dbcb590919fea618a17f39",
   "prometheus_client",
   "python-dateutil",
   "requests",
