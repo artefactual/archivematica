@@ -6,7 +6,6 @@ ARG NODE_VERSION=26
 ARG UV_VERSION=0.13.7
 ARG UV_DIGEST=sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490
 ARG PYTHON_INSTALL_DIR=/python
-ARG SELENIUM_DIR=/selenium
 ARG MEDIAAREA_VERSION=1.0-27
 ARG JHOVE_VERSION=1.34.0-1~22.04
 
@@ -85,33 +84,6 @@ RUN set -ex \
 	&& BASE_PREFIX=$(python -c 'import sys; print(sys.base_prefix)') \
 	&& uv pip uninstall --python "${BASE_PREFIX}/bin/python3" --break-system-packages pip \
 	&& rm -f "${BASE_PREFIX}"/lib/python3.*/ensurepip/_bundled/pip-*.whl
-
-# -----------------------------------------------------------------------------
-
-FROM base-builder AS browsers-builder
-
-ARG SELENIUM_DIR=/selenium
-
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
-	--mount=type=cache,target=/var/lib/apt,sharing=locked \
-	set -ex \
-	&& apt-get update \
-	&& apt-get install -y --no-install-recommends \
-		jq
-
-RUN set -ex \
-	&& SELENIUM_CACHE=${SELENIUM_DIR}/cache \
-	&& SELENIUM_BIN=${SELENIUM_DIR}/bin \
-	&& mkdir -p $SELENIUM_CACHE $SELENIUM_BIN \
-	&& SELENIUM_MANAGER_DOWNLOAD_URL=$(curl -sL -o /dev/null -w '%{url_effective}' https://github.com/SeleniumHQ/selenium_manager_artifacts/releases/latest | sed -e 's|/tag/\(.*\)|/download/\1/selenium-manager-linux-x86_64|g') \
-	&& curl -o $SELENIUM_BIN/selenium-manager -L $SELENIUM_MANAGER_DOWNLOAD_URL \
-	&& chmod +x $SELENIUM_BIN/selenium-manager \
-	&& CHROME_OUTPUT=$($SELENIUM_BIN/selenium-manager --cache-path $SELENIUM_CACHE --browser chrome --output JSON) \
-	&& FIREFOX_OUTPUT=$($SELENIUM_BIN/selenium-manager --cache-path $SELENIUM_CACHE --browser firefox --output JSON) \
-	&& ln -s $(echo $CHROME_OUTPUT | jq -r '.result.browser_path') $SELENIUM_BIN/google-chrome \
-	&& ln -s $(echo $CHROME_OUTPUT | jq -r '.result.driver_path') $SELENIUM_BIN/chromedriver \
-	&& ln -s $(echo $FIREFOX_OUTPUT | jq -r '.result.browser_path') $SELENIUM_BIN/firefox \
-	&& ln -s $(echo $FIREFOX_OUTPUT | jq -r '.result.driver_path') $SELENIUM_BIN/geckodriver
 
 # -----------------------------------------------------------------------------
 
