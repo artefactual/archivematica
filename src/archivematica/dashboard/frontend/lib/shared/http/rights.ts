@@ -1,16 +1,16 @@
 import { createHttpClient } from './client'
 
-export type RightsFormdataType
-  = | 'rightsnote'
-    | 'rightsrestriction'
-    | 'licensenote'
-    | 'statutenote'
-    | 'copyrightnote'
-    | 'copyrightdocumentationidentifier'
-    | 'statutedocumentationidentifier'
-    | 'licensedocumentationidentifier'
-    | 'otherrightsdocumentationidentifier'
-    | 'otherrightsnote'
+export type RightsFormdataType =
+  | 'rightsnote'
+  | 'rightsrestriction'
+  | 'licensenote'
+  | 'statutenote'
+  | 'copyrightnote'
+  | 'copyrightdocumentationidentifier'
+  | 'statutedocumentationidentifier'
+  | 'licensedocumentationidentifier'
+  | 'otherrightsdocumentationidentifier'
+  | 'otherrightsnote'
 
 // Endpoint types actively used by the current rights editor rewrite.
 export const RIGHTS_EDITOR_FORMDATA_TYPES = {

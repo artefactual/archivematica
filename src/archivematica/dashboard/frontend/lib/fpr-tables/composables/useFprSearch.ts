@@ -20,8 +20,7 @@ export const useFprSearch = ({
   const debouncedSearchFilterInput = refDebounced(searchFilterInput, SEARCH_DEBOUNCE_MS)
 
   const searchableColumnKeys = computed(() =>
-    columns.value.filter(column => column.key !== 'actions').map(column => column.key),
-  )
+    columns.value.filter(column => column.key !== 'actions').map(column => column.key))
 
   const searchableTextByRowId = computed(() => {
     const searchableKeys = searchableColumnKeys.value

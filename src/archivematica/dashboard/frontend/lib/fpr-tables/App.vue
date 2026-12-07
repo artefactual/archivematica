@@ -318,8 +318,7 @@ const columns = computed<ColumnDef<typeof features, FprRow>[]>(() => {
   return COLUMN_DEFINITIONS_BY_KIND[props.payload.kind]
     .filter(({ id }) => availableColumnKeys.has(id))
     .map(({ id, fallbackLabelKey }) =>
-      id === 'actions' ? actionsColumn() : fieldColumn(id, fallbackLabelKey),
-    )
+      id === 'actions' ? actionsColumn() : fieldColumn(id, fallbackLabelKey))
 })
 
 const table = useTable({

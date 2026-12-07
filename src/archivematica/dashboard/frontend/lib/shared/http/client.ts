@@ -15,8 +15,8 @@ export type RequestOptions = {
   delay?: number
 }
 
-export type JsonIfChangedResult<T>
-  = | {
+export type JsonIfChangedResult<T> =
+  | {
     changed: true
     raw: string
     data: T

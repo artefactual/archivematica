@@ -17,19 +17,19 @@ export type TableColumnMeta = {
 }
 
 // Supported FPR table variants rendered by the shared Vue table component.
-export type FprTableKind
-  = | 'format-list'
-    | 'idcommand-list'
-    | 'fpcommand-list'
-    | 'idtool-list'
-    | 'fptool-list'
-    | 'formatgroup-list'
-    | 'idrule-list'
-    | 'fprule-list'
-    | 'format-detail-versions'
-    | 'idtool-detail-commands'
-    | 'fptool-detail-commands'
-    | 'formatgroup-form-formats'
+export type FprTableKind =
+  | 'format-list'
+  | 'idcommand-list'
+  | 'fpcommand-list'
+  | 'idtool-list'
+  | 'fptool-list'
+  | 'formatgroup-list'
+  | 'idrule-list'
+  | 'fprule-list'
+  | 'format-detail-versions'
+  | 'idtool-detail-commands'
+  | 'fptool-detail-commands'
+  | 'formatgroup-form-formats'
 
 // Generic row payload for FPR tables. Rows are plain JSON objects with optional action metadata.
 export type FprRow = Record<string, unknown> & {

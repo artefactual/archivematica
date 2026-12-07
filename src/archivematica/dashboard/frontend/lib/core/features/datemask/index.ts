@@ -168,8 +168,7 @@ const setMaskedValue = (input: HTMLInputElement, chars: string[], caretPos: numb
 
 const firstPlaceholderOrEnd = (chars: string[]): number => {
   const next = chars.findIndex((ch, index) =>
-    isEditablePosition(index) && ch === placeholderForPosition(index),
-  )
+    isEditablePosition(index) && ch === placeholderForPosition(index))
   return next === -1 ? MASK_LENGTH : next
 }
 

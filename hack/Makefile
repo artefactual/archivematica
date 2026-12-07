@@ -234,7 +234,7 @@ restart-am-services:  ## Restart Archivematica services: MCPServer, MCPClient, D
 	docker compose restart --no-deps archivematica-storage-service
 
 # Lock resolution needs the Python and Git tools included in this uv image.
-UV_IMAGE ?= ghcr.io/astral-sh/uv:0.13.7-python3.14-trixie@sha256:9335539f5fb873b1d0b0aa1885dcd2ce3cea8473d9c47c5f24ce2e00fd3a158f
+UV_IMAGE ?= ghcr.io/astral-sh/uv:0.13.13-python3.14-trixie@sha256:cf0677fc94d3d7b1773ff54c731f01e84b4aa7161026fe577d52925a199d0a2f
 
 define am_uv
 	docker run \

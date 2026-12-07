@@ -118,8 +118,16 @@ describe('FprTables App', () => {
 
     const descriptions = wrapper.findAll('tbody tr').map(row => row.findAll('td')[0]!.text())
     expect(descriptions).toEqual([
-      'Format 1', 'Format 2', 'Format 3', 'Format 4', 'Format 5',
-      'Format 6', 'Format 7', 'Format 8', 'Format 9', 'Format 10',
+      'Format 1',
+      'Format 2',
+      'Format 3',
+      'Format 4',
+      'Format 5',
+      'Format 6',
+      'Format 7',
+      'Format 8',
+      'Format 9',
+      'Format 10',
     ])
   })
 

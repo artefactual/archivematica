@@ -17,13 +17,26 @@ import { getTransferSummaries } from '@/shared/http/transfer'
 import { getTransferJobGroups, executeChoice } from '@/shared/http'
 
 const summary = (uuid = 't-1', timestamp = 1, awaiting = false): ProcessingUnitSummary => ({
-  uuid, directory: uuid, timestamp, started_at: 1, status: null, has_awaiting_decision: awaiting, awaiting_job_uuids: awaiting ? ['j-1'] : [],
+  uuid,
+  directory: uuid,
+  timestamp,
+  started_at: 1,
+  status: null,
+  has_awaiting_decision: awaiting,
+  awaiting_job_uuids: awaiting ? ['j-1'] : [],
 })
 const response = (units: ReturnType<typeof summary>[]) => ({ changed: true, raw: JSON.stringify(units), data: { results: units } })
 const groups = (decision = false) => ({ results: [{ name: 'Group A', jobs: [{
-  key: 'job:j-1', uuid: 'j-1', link_id: 'link-1', type: 'Review probe job',
-  microservicegroup: 'Group A', currentstep: decision ? 1 : 2, timestamp: 1,
-  count: 1, produces_tasks: false, ...(decision ? { choices: { approve: 'Approve' } } : {}),
+  key: 'job:j-1',
+  uuid: 'j-1',
+  link_id: 'link-1',
+  type: 'Review probe job',
+  microservicegroup: 'Group A',
+  currentstep: decision ? 1 : 2,
+  timestamp: 1,
+  count: 1,
+  produces_tasks: false,
+  ...(decision ? { choices: { approve: 'Approve' } } : {}),
 }] }] })
 const deferred = <T>() => {
   let resolve!: (value: T) => void
@@ -207,7 +220,8 @@ describe('ProcessMonitor pending requests', () => {
     summaries.mockResolvedValueOnce(response(state === 'removed'
       ? []
       : [{
-          ...summary(), processing_state: 'waiting_for_processing',
+          ...summary(),
+          processing_state: 'waiting_for_processing',
         }]))
     const pending = deferred<ReturnType<typeof groups>>()
     details.mockImplementationOnce(() => pending.promise)
