@@ -59,8 +59,7 @@ const pickerVisible = ref(false)
 const sourceFormRef = ref<{ focusBrowseButton: () => void } | null>(null)
 
 const pathItems = computed(() =>
-  addedPaths.value.map(path => ({ id: String(path.id), path: path.path })),
-)
+  addedPaths.value.map(path => ({ id: String(path.id), path: path.path })))
 
 // Retry loading children for a given node.
 const retryLoadChildren = (node: MetadataTreeNode) => {

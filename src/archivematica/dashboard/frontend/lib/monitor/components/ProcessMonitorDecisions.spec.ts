@@ -19,14 +19,25 @@ const json = (data: unknown) => new Response(JSON.stringify(data), {
   headers: { 'Content-Type': 'application/json' },
 })
 const summary = (awaiting: string[] = [], timestamp = 1) => ({ results: [{
-  uuid: 'unit', directory: 'Decision package', timestamp, started_at: 1,
-  has_awaiting_decision: awaiting.length > 0, awaiting_job_uuids: awaiting, status: null,
+  uuid: 'unit',
+  directory: 'Decision package',
+  timestamp,
+  started_at: 1,
+  has_awaiting_decision: awaiting.length > 0,
+  awaiting_job_uuids: awaiting,
+  status: null,
 }] })
 const groups = (awaiting: string[] = []): ProcessingJobGroupsResponse => ({ results: [{
-  name: 'Group A', jobs: [...awaiting, 'history'].map(uuid => ({
-    uuid, key: `job:${uuid}`, link_id: `link:${uuid}`, type: uuid,
-    microservicegroup: 'Group A', timestamp: 2,
-    produces_tasks: uuid === 'history', count: uuid === 'history' ? 12 : 1,
+  name: 'Group A',
+  jobs: [...awaiting, 'history'].map(uuid => ({
+    uuid,
+    key: `job:${uuid}`,
+    link_id: `link:${uuid}`,
+    type: uuid,
+    microservicegroup: 'Group A',
+    timestamp: 2,
+    produces_tasks: uuid === 'history',
+    count: uuid === 'history' ? 12 : 1,
     currentstep: uuid === 'history' ? 2 : 1,
     ...(uuid === 'history' ? {} : { choices: { approve: 'Approve' } }),
   })),
@@ -66,7 +77,8 @@ afterEach(() => {
 it('rechecks an ingest decision after awaiting the AtoM upload target response', async () => {
   const choice = '0fe9842f-9519-4067-a691-8a363132ae24'
   statusReply = async () => json({ results: summary(['a']).results.map(unit => ({
-    ...unit, access_system_id: 'stored-target',
+    ...unit,
+    access_system_id: 'stored-target',
   })) })
   detailReply = async () => {
     const payload = groups(['a'])
@@ -116,7 +128,10 @@ describe.each(['Transfer', 'SIP'] as const)('Current monitor decisions for %s', 
   const expectHistory = (monitor: VueWrapper) => {
     expect(monitor.findAll('.microservice-group')).toHaveLength(1)
     expect(renderedJobs(monitor)).toContainEqual(expect.objectContaining({
-      uuid: 'history', count: 12, produces_tasks: true, link_id: 'link:history',
+      uuid: 'history',
+      count: 12,
+      produces_tasks: true,
+      link_id: 'link:history',
     }))
     expect(monitor.get('.sip-detail-job-container').attributes('aria-busy')).toBe('false')
   }
@@ -212,7 +227,9 @@ describe.each(['Transfer', 'SIP'] as const)('Current monitor decisions for %s', 
     statusReply = async () => json(summary())
     await poll()
     monitor.findComponent({ name: 'ProcessMonitorUnit' }).vm.$emit('execute-job-choice', {
-      job, choice: 'approve', unitUuid: 'unit',
+      job,
+      choice: 'approve',
+      unitUuid: 'unit',
     })
     await flushPromises()
     expect(requests).not.toContain('/mcp/execute/')

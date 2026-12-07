@@ -141,8 +141,7 @@ const handleDropdownKeyDown = (event: KeyboardEvent) => {
           searchBuffer.value = ''
         }, 1000)
         const matchIndex = menuItems.findIndex(item =>
-          item.textContent?.toLowerCase().startsWith(searchBuffer.value),
-        )
+          item.textContent?.toLowerCase().startsWith(searchBuffer.value))
         if (matchIndex !== -1) {
           currentIndex.value = matchIndex
           menuItems[matchIndex]?.focus()

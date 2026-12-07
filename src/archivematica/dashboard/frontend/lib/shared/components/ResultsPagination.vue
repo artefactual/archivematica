@@ -121,8 +121,7 @@ const pageOfText = computed(() => t('misc.pagination.pageOfTemplate', {
 }))
 
 const lengthTemplateParts = computed(() =>
-  t('misc.pagination.lengthTemplate', { select: '{select}' }).split('{select}'),
-)
+  t('misc.pagination.lengthTemplate', { select: '{select}' }).split('{select}'))
 </script>
 
 <template>

@@ -60,11 +60,11 @@ type MonitorStatusName = keyof typeof STATUS_CODE_BY_NAME
 type MonitorStatusCode = (typeof STATUS_CODE_BY_NAME)[MonitorStatusName]
 
 // Monitor status icons used by row status rendering.
-type StatusIconName
-  = | 'accept'
-    | 'arrow-refresh'
-    | 'bell'
-    | 'cancel'
+type StatusIconName =
+  | 'accept'
+  | 'arrow-refresh'
+  | 'bell'
+  | 'cancel'
 
 // Status-to-icon lookup used by monitor row icon rendering.
 const STATUS_ICON_BY_CODE: Readonly<Record<MonitorStatusCode, StatusIconName>> = {
@@ -330,8 +330,8 @@ type IngestChoiceProbe = {
 }
 
 // Resolved behavior for ingest choice submission.
-type IngestChoiceResolution
-  = | {
+type IngestChoiceResolution =
+  | {
     kind: 'execute_immediately'
   }
   | {

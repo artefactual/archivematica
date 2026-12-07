@@ -56,8 +56,7 @@ const expandedGroupKeys = ref<Record<string, boolean>>({})
 // Keep mutations tied to the unit independently of refreshed Job objects.
 const executingChoiceUnitUuids = ref<Record<string, string>>({})
 const executingChoiceJobUuids = computed<Record<string, boolean>>(() =>
-  Object.fromEntries(Object.keys(executingChoiceUnitUuids.value).map(uuid => [uuid, true])),
-)
+  Object.fromEntries(Object.keys(executingChoiceUnitUuids.value).map(uuid => [uuid, true])))
 const resolvedChoiceJobUuids = ref<Record<string, string>>({})
 let disposed = false
 onUnmounted(() => {
@@ -145,8 +144,7 @@ const groupedJobsByUnitUuid = computed<Record<string, JobGroup[]>>(() => {
   return Object.fromEntries(units.value.map(unit => [unit.uuid, groupJobs(unit.jobs.map(job =>
     // Preserve raw details: a response may arrive before the summary that
     // confirms its new decision. History remains usable in either ordering.
-    job.choices && !jobHasCurrentDecision(unit, job) ? { ...job, choices: undefined } : job,
-  ))]))
+    job.choices && !jobHasCurrentDecision(unit, job) ? { ...job, choices: undefined } : job))]))
 })
 
 const loadingUnitGroupUuids = ref<Record<string, boolean>>({})
@@ -466,8 +464,7 @@ const executeMcpChoice = async (
     delete executingChoiceUnitUuids.value[jobUuid]
     requestSoonerPoll()
     if (units.value.some(unit =>
-      unit.uuid === unitUuid && isUnitExpanded(unit) && unit.has_awaiting_decision !== undefined,
-    )) {
+      unit.uuid === unitUuid && isUnitExpanded(unit) && unit.has_awaiting_decision !== undefined)) {
       void loadUnitJobGroups(unitUuid, true)
     }
   }

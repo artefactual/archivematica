@@ -28,8 +28,7 @@ const fetchDirectory = async (path: string): Promise<TreeNode[]> => {
     label: rootLabel,
     path,
     children: data.children?.map(child =>
-      decodeEntry(child, path),
-    ) ?? [],
+      decodeEntry(child, path)) ?? [],
   }
   return [root]
 }

@@ -1,5 +1,5 @@
 import { ref, computed, type Ref } from 'vue'
-import { useAsyncState } from '@vueuse/core'
+import { noop, useAsyncState } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { encodeBase64, decodeBase64 } from '@/shared/encoding/base64'
 import { getFilesystemChildren, type FilesystemBrowseResponse } from '@/shared/http'
@@ -119,6 +119,8 @@ export function useFilesystemTree() {
       immediate: false,
       resetOnExecute: true,
       throwError: false,
+      // Failures are exposed through error instead of being reported globally.
+      onError: noop,
     },
   )
 

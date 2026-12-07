@@ -33,7 +33,8 @@ const summaries: ProcessingUnitSummariesResponse = {
     timestamp: 2,
     started_at: 1,
     status: null,
-    has_awaiting_decision: false, awaiting_job_uuids: [],
+    has_awaiting_decision: false,
+    awaiting_job_uuids: [],
   }],
 }
 const jobGroups = (count: number): ProcessingJobGroupsResponse => ({
