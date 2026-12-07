@@ -190,6 +190,7 @@ module = [
     "tests.dashboard.components.administration.test_administration",
     "tests.dashboard.fpr.test_command_get_fpr_changes",
     "tests.dashboard.fpr.test_command_import_pronom_ids",
+    "tests.dashboard.fpr.test_migrations_0056",
     "tests.dashboard.fpr.test_views",
     "tests.dashboard.test_oidc",
     "tests.dashboard.test_settings",
