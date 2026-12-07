@@ -198,7 +198,7 @@ services:
         condition: service_healthy
 
   keycloak:
-    image: "quay.io/keycloak/keycloak:26.8.2-3"
+    image: "quay.io/keycloak/keycloak:26.8.2-4"
     command: ["start-dev", "--import-realm"]
     restart: "unless-stopped"
     environment:
@@ -283,7 +283,7 @@ services:
     # Upstream publishes versioned tags, but may rebuild them to pick up
     # base-image security updates. Keep the version tag for readability and
     # pin the exact build by digest; Dependabot keeps both up to date.
-    image: "vegardit/openldap:2.6.10@sha256:4684d38e6ee1aae4a6b56031f9de7a641cef54046b910abe76b60e9f73605025"
+    image: "vegardit/openldap:2.6.10@sha256:7ca47a9f6615af0b4a760bdaf60a670033f07ee7f70285576c63744aa89f2d54"
     environment:
       LDAP_INIT_ORG_DN: "dc=archivematica,dc=org"
       LDAP_INIT_ORG_NAME: "Archivematica integration tests"
