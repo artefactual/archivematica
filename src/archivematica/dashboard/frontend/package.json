@@ -20,7 +20,7 @@
     "base64-helpers": "git+https://github.com/artefactual-labs/base64-helpers.git#ed0efad6e2bbe69430dc947a2e32c3c67e458762",
     "reka-ui": "^2.12.0",
     "vue": "^3.5.47",
-    "vue-i18n": "^11.4.26"
+    "vue-i18n": "^11.4.27"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^6.1.0",
@@ -37,7 +37,7 @@
     "jsdom": "^31.0.1",
     "npm-run-all2": "^9.1.0",
     "typescript": "~6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.1"
   }
